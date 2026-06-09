@@ -11,8 +11,14 @@ It exists to coordinate:
 - interview narrative and portfolio positioning
 - lightweight cross-repo helper scripts
 
+## Crash Recovery
+
+Start with `HANDOFF.md` after any crash, model switch, or cross-agent handoff.
+It records the current unfinished work so the next agent does not need to rescan every sibling repo.
+
 ## Layout
 
+- `HANDOFF.md`: current cross-agent resume point
 - `repos.yaml`: source of truth for the repo inventory
 - `stacks/`: grouped systems that should be demoed together
 - `scripts/`: cross-repo helper scripts
