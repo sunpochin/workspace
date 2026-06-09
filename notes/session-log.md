@@ -6,3 +6,4 @@
 - captured repo inventory and stack definitions
 - documented a refreshed interview maturity assessment
 - added detailed repo summaries for the top three interview projects
+- added a score-improvement roadmap for `music-release-agent`

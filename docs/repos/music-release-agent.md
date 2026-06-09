@@ -99,3 +99,7 @@ Assessment:
 ## Recommendation
 
 Lead with this repo unless the interview is explicitly architecture-first and privacy/local-first themes are more relevant than product breadth.
+
+See also:
+
+- `docs/repos/music-release-agent-roadmap.md`

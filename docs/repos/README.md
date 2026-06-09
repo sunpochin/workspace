@@ -5,6 +5,7 @@ Start here before editing maturity rankings.
 Current detailed summaries:
 
 - `music-release-agent`
+- `music-release-agent-roadmap`
 - `nanoclaw-markdown-agent`
 - `youtube-podcast-translator`
 
