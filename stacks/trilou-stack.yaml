@@ -1,0 +1,18 @@
+stack:
+  id: trilou
+  title: Trilou Product Family
+  members:
+    - repo: trilou
+      role: core-app
+      command: npm run dev
+    - repo: dashboard-trilou
+      role: dashboard
+      command: npm run dev
+    - repo: mcp-trilou
+      role: mcp-server
+      command: npm run dev
+  narrative:
+    - "core Trello-like workflow"
+    - "analytics dashboard for project activity"
+    - "MCP extension for AI-driven task expansion"
+  primary_demo_repo: trilou

@@ -1,0 +1,15 @@
+stack:
+  id: music
+  title: Music Release System
+  members:
+    - repo: music-release-agent
+      role: core-app
+      command: npm run dev
+    - repo: social-post-service
+      role: outbound-service
+      command: npm run dev
+  narrative:
+    - "release discovery and review generation"
+    - "dashboard and publishing workflow"
+    - "async outbound posting through a companion service"
+  primary_demo_repo: music-release-agent

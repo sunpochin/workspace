@@ -1,0 +1,121 @@
+repos:
+  - id: appscript
+    display_name: mom-health-bot
+    path: ../appscript
+    remote: git@github.com:sunpochin/mom-health-bot.git
+    branch: feat/AI-process-input
+    kind: developing
+    stack: none
+    role: standalone
+    maturity: 3.5
+    notes: "Apps Script based project with limited portfolio packaging today."
+
+  - id: caregiver-clinic-queue-notifier
+    display_name: caregiver-clinic-queue-notifier
+    path: ../caregiver-clinic-queue-notifier
+    remote: git@github.com:sunpochin/caregiver-clinic-queue-notifier.git
+    branch: chore/init
+    kind: developing
+    stack: none
+    role: standalone
+    maturity: 5.5
+    notes: "Useful problem framing but still needs stronger interview packaging."
+
+  - id: dashboard-trilou
+    display_name: dashboard-trilou
+    path: ../dashboard-trilou
+    remote: git@github.com:sunpochin/dashboard-trilou.git
+    branch: feat-add-completed_at-and-WIP
+    kind: companion
+    stack: trilou
+    role: dashboard
+    maturity: 6.5
+    notes: "Good visual companion for Trilou, not a flagship by itself."
+
+  - id: mcp-trilou
+    display_name: mcp-trilou
+    path: ../mcp-trilou
+    remote: git@github.com:sunpochin/mcp-trilou.git
+    branch: main
+    kind: companion
+    stack: trilou
+    role: mcp-server
+    maturity: 4.5
+    notes: "Interesting technical extension but not yet interview polished."
+
+  - id: music-release-agent
+    display_name: music-release-agent
+    path: ../music-release-agent
+    remote: git@github.com:sunpochin/music-release-agent.git
+    branch: feature/album-tracks-analysis
+    kind: flagship
+    stack: music
+    role: core-app
+    maturity: 8.5
+    notes: "Strongest productized system in the workspace."
+
+  - id: nanoclaw-markdown-agent
+    display_name: nanoclaw-markdown-agent
+    path: ../nanoclaw-markdown-agent
+    remote: git@github.com:sunpochin/nanoclaw-markdown-agent.git
+    branch: fix/default-vault-path
+    kind: flagship
+    stack: none
+    role: standalone
+    maturity: 8.5
+    notes: "Strong system design story, strong portfolio docs, strong product framing."
+
+  - id: social-dancing-notes
+    display_name: social-dancing-notes
+    path: ../social-dancing-notes
+    remote: git@github.com:sunpochin/social-dancing-notes.git
+    branch: main
+    kind: archive
+    stack: none
+    role: content-site
+    maturity: 2.5
+    notes: "Content-focused project, weak software-engineering interview signal."
+
+  - id: social-post-service
+    display_name: social-post-service
+    path: ../social-post-service
+    remote: null
+    branch: main
+    kind: companion
+    stack: music
+    role: outbound-service
+    maturity: 7.0
+    notes: "Companion service is credible in-system, but not strong as a standalone repo."
+
+  - id: trilou
+    display_name: trilou
+    path: ../trilou
+    remote: git@github.com:sunpochin/trilou.git
+    branch: refactor-app-to-layout-pages
+    kind: developing
+    stack: trilou
+    role: core-app
+    maturity: 6.0
+    notes: "Core app has potential but packaging is less mature than the top projects."
+
+  - id: trilou-vue-backup
+    display_name: trilou-vue-backup
+    path: ../trilou-vue-backup
+    remote: git@github.com:sunpochin/trilou.git
+    branch: refactor-app-to-layout-pages
+    kind: archive
+    stack: none
+    role: backup
+    maturity: 1.5
+    notes: "Historical backup and should not be presented as a separate portfolio repo."
+
+  - id: youtube-podcast-translator
+    display_name: youtube-podcast-translator
+    path: ../youtube-podcast-translator
+    remote: null
+    branch: main
+    kind: flagship
+    stack: none
+    role: standalone
+    maturity: 7.5
+    notes: "Clear use case, clear demo path, decent test signal."
