@@ -221,8 +221,8 @@ function launchService(repoId) {
         console.log(`   Dashboard 網址：${colors.blue}http://localhost:5173${colors.reset}`);
         execSync('open http://localhost:5173 || true');
       } else if (repoId === 'nanoclaw-markdown-agent') {
-        console.log(`   Observability 網址：${colors.blue}http://localhost:3000${colors.reset}`);
-        execSync('open http://localhost:3000 || true');
+        console.log(`   Observability 網址：${colors.blue}http://localhost:3001/dashboard${colors.reset}`);
+        execSync('open http://localhost:3001/dashboard || true');
       }
     } catch (err) {
       console.error(`${colors.red}❌ PM2 啟動失敗：${err.message}${colors.reset}`);
