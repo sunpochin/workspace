@@ -158,6 +158,21 @@ function bootstrapRepos() {
   return Promise.resolve();
 }
 
+// 確保 .env 存在，如果不存在則從 .env.example 複製一份
+function ensureEnvFile(dirPath) {
+  const envPath = path.join(dirPath, '.env');
+  const envExamplePath = path.join(dirPath, '.env.example');
+  if (!fs.existsSync(envPath) && fs.existsSync(envExamplePath)) {
+    console.log(`${colors.cyan}📝 未偵測到 .env，已自動從 .env.example 建立模擬設定...${colors.reset}`);
+    try {
+      fs.copyFileSync(envExamplePath, envPath);
+      console.log(`${colors.green}   ✅ .env 備置完成！${colors.reset}`);
+    } catch (err) {
+      console.error(`${colors.red}   ❌ 複製 .env 失敗：${err.message}${colors.reset}`);
+    }
+  }
+}
+
 // 執行 npm install（若無 node_modules）
 function ensureDependencies(dirPath) {
   const nodeModulesPath = path.join(dirPath, 'node_modules');
@@ -180,6 +195,18 @@ function launchService(repoId) {
 
   console.clear();
   console.log(`${colors.bold}${colors.green}🚀 正在啟動：${repo.display_name}...${colors.reset}`);
+  
+  // 備置主專案的 .env
+  ensureEnvFile(repoAbsPath);
+  
+  // 如果是 music-release-agent，也一併備置 companion services 的 .env
+  if (repoId === 'music-release-agent') {
+    const lyricsPath = path.resolve(repoAbsPath, '../lyrics-vault-service');
+    const socialPath = path.resolve(repoAbsPath, '../social-post-service');
+    if (fs.existsSync(lyricsPath)) ensureEnvFile(lyricsPath);
+    if (fs.existsSync(socialPath)) ensureEnvFile(socialPath);
+  }
+
   ensureDependencies(repoAbsPath);
 
   // 1. 若該專案具備 ecosystem.config.cjs，則使用 PM2 啟動
@@ -295,6 +322,7 @@ function renderMenu() {
   console.clear();
   console.log(`${colors.bold}${colors.green}🍏 Sunpochin's Portfolio Console${colors.reset}`);
   console.log(`${colors.dim}請使用 [↑/↓] 鍵選擇，[Enter] 確認動作${colors.reset}`);
+  console.log(`${colors.cyan}💡 提示：本主控台配置了「零憑證模擬降級」，無 API 密鑰時會自動啟用離線展示模式。${colors.reset}`);
   console.log(`${colors.dim}----------------------------------------------${colors.reset}`);
 
   for (let i = 0; i < menuOptions.length; i++) {
