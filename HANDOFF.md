@@ -21,7 +21,7 @@ Repo-specific handoff files:
 
 The workspace root is `/Users/pac/codes/interview`.
 
-The meta repo is `/Users/pac/codes/interview/interview`. It coordinates sibling repos. It is not a monorepo and should not absorb app code.
+The meta repo is `/Users/pac/codes/interview/workspace`. It coordinates sibling repos. It is not a monorepo and should not absorb app code.
 
 Do not convert all sibling repos into submodules. The current decision is to keep repos independent and use this meta repo for portfolio ordering, runbooks, and cross-repo notes.
 
@@ -38,7 +38,7 @@ Some older score docs in this meta repo are now optimistic or stale, especially 
 ## Fast Status Commands
 
 ```bash
-git -C /Users/pac/codes/interview/interview status --short --branch
+git -C /Users/pac/codes/interview/workspace status --short --branch
 git -C /Users/pac/codes/interview/music-release-agent status --short --branch
 git -C /Users/pac/codes/interview/social-post-service status --short --branch
 git -C /Users/pac/codes/interview/youtube-podcast-translator status --short --branch

@@ -1,25 +1,14 @@
 repos:
-  - id: appscript
-    display_name: mom-health-bot
-    path: ../healthcare/appscript
-    remote: git@github.com:sunpochin/mom-health-bot.git
-    branch: feat/AI-process-input
-    kind: developing
+  - id: nanoclaw-markdown-agent
+    display_name: nanoclaw-markdown-agent
+    path: ../ai-memory/nanoclaw-markdown-agent
+    remote: git@github.com:sunpochin/nanoclaw-markdown-agent.git
+    branch: codex/focus-local-first-memory-positioning
+    kind: flagship
     stack: none
     role: standalone
-    maturity: 3.5
-    notes: "Apps Script based project with limited portfolio packaging today."
-
-  - id: caregiver-clinic-queue-notifier
-    display_name: caregiver-clinic-queue-notifier
-    path: ../healthcare/caregiver-clinic-queue-notifier
-    remote: git@github.com:sunpochin/caregiver-clinic-queue-notifier.git
-    branch: chore/init
-    kind: developing
-    stack: none
-    role: standalone
-    maturity: 5.5
-    notes: "Useful problem framing but still needs stronger interview packaging."
+    maturity: 8.5
+    notes: "Strong system design story, strong portfolio docs, strong product framing."
 
   - id: music-release-agent
     display_name: music-release-agent
@@ -43,58 +32,14 @@ repos:
     maturity: 8.0
     notes: "Decoupled companion service for lyrics translation and Obsidian storage."
 
-  - id: social-post-service
-    display_name: social-post-service
-    path: ../music-pipeline/social-post-service
-    remote: null
-    branch: main
-    kind: companion
-    stack: music
-    role: outbound-service
-    maturity: 7.0
-    notes: "Companion service is credible in-system, but not strong as a standalone repo."
-
-  - id: social-dancing-notes
-    display_name: social-dancing-notes
-    path: ../music-pipeline/social-dancing-notes
-    remote: git@github.com:sunpochin/social-dancing-notes.git
-    branch: main
-    kind: archive
-    stack: none
-    role: content-site
-    maturity: 2.5
-    notes: "Content-focused project, weak software-engineering interview signal."
-
-  - id: nanoclaw-markdown-agent
-    display_name: nanoclaw-markdown-agent
-    path: ../ai-memory/nanoclaw-markdown-agent
-    remote: git@github.com:sunpochin/nanoclaw-markdown-agent.git
-    branch: codex/focus-local-first-memory-positioning
-    kind: flagship
-    stack: none
-    role: standalone
-    maturity: 8.5
-    notes: "Strong system design story, strong portfolio docs, strong product framing."
-
   - id: youtube-podcast-translator
     display_name: youtube-podcast-translator
     path: ../content-tools/youtube-podcast-translator
-    remote: null
+    remote: git@github.com:sunpochin/youtube-podcast-translator.git
     branch: feature/ig-story-redesign
     kind: flagship
     stack: none
     role: standalone
     maturity: 7.5
     notes: "Clear use case, clear demo path, decent test signal."
-
-  - id: house-keeper-workspace
-    display_name: house-keeper-workspace
-    path: ../real-estate/house-keeper-workspace
-    remote: null
-    branch: main
-    kind: developing
-    stack: none
-    role: standalone
-    maturity: 5.0
-    notes: "Real estate scraper and workspace monitoring dashboard."
 

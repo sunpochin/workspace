@@ -8,8 +8,8 @@ This file is the compact workspace state for future agents. It is intentionally 
 
 - Work from `/Users/pac/codes/interview`.
 - Treat each sibling directory as an independent repo unless explicitly told otherwise.
-- Use `/Users/pac/codes/interview/interview` only as the meta repo.
-- Do not move application code into `interview`.
+- Use `/Users/pac/codes/interview/workspace` only as the meta repo.
+- Do not move application code into `workspace`.
 - Do not create submodules unless the user explicitly changes the architecture decision.
 - Before editing a repo, check its branch and dirty state.
 
@@ -116,9 +116,9 @@ Current technical judgment:
 
 Use `docs/repos/youtube-podcast-translator-current-review.md` as the source of truth for this repo's current evaluation.
 
-## interview-meta
+## workspace-meta
 
-Path: `/Users/pac/codes/interview/interview`
+Path: `/Users/pac/codes/interview/workspace`
 
 Branch: `main`
 
