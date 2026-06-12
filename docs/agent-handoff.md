@@ -25,7 +25,7 @@ Current practical interview order:
 
 ## music-release-agent
 
-Path: `/Users/pac/codes/interview/music-release-agent`
+Path: `/Users/pac/codes/interview/music-pipeline/music-release-agent`
 
 Current branch: `feat/portfolio-case-study-surface`
 
@@ -62,7 +62,7 @@ Current assessment: around `9.5 / 10`. Remaining lift is mostly external present
 
 ## social-post-service
 
-Path: `/Users/pac/codes/interview/social-post-service`
+Path: `/Users/pac/codes/interview/music-pipeline/social-post-service`
 
 Current branch: `main`
 
@@ -83,7 +83,7 @@ Current assessment: solid companion service. It supports the `music-release-agen
 
 ## youtube-podcast-translator
 
-Path: `/Users/pac/codes/interview/youtube-podcast-translator`
+Path: `/Users/pac/codes/interview/content-tools/youtube-podcast-translator`
 
 Current branch at last check: `feature/microservice-maturity`
 

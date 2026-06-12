@@ -6,7 +6,7 @@ This is the unfinished work queue. Start here instead of rescanning every repo.
 
 ## 1. Fix youtube-podcast-translator Microservice Semantics
 
-Repo: `/Users/pac/codes/interview/youtube-podcast-translator`
+Repo: `/Users/pac/codes/interview/content-tools/youtube-podcast-translator`
 
 Current branch at last check: `feature/microservice-maturity`
 
