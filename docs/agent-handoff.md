@@ -12,7 +12,8 @@ This file is the compact workspace state for future agents. It is intentionally 
 - Do not move application code into `workspace`.
 - Do not create submodules unless the user explicitly changes the architecture decision.
 - Before editing a repo, check its branch and dirty state.
-- **[Supreme Rule / 最高法則]** React 狀態反模式：千萬不要將「不需要在畫面上直接呈現」的非 UI 狀態（例如：背景圖片檔案、Canvas 快取、不影響渲染的 token 等）存放在 React 的 `useState` 中。這樣做會在非同步更新（如背景圖片繪製完畢）時觸發全局的 Re-render，意外打破子元件的動畫鎖定（如 `shouldAnimateLyrics`），造成嚴重的視覺重複閃爍與效能消耗。非 UI 狀態請一律使用 `useRef`。
+- **[Supreme Rule 1 / 最高法則一：程式設計原則]** 程式碼品質與架構：所有新產生的程式碼必須盡可能遵循 **Best Practices** 與 **SOLID** 原則。在架構合理、職責單一的前題下，若能套用適合的 **Design Patterns** 更好（Good to Have，不強求），但絕不進行過度設計（Over-engineering）。
+- **[Supreme Rule 2 / 最高法則二：React 狀態管理]** React 狀態反模式：千萬不要將「不需要在畫面上直接呈現」的非 UI 狀態（例如：背景圖片檔案、Canvas 快取、不影響渲染的 token 等）存放在 React 的 `useState` 中。這樣做會在非同步更新（如背景圖片繪製完畢）時觸發全局的 Re-render，意外打破子元件的動畫鎖定（如 `shouldAnimateLyrics`），造成嚴重的視覺重複閃爍與效能消耗。非 UI 狀態請一律使用 `useRef`。
 
 ## Portfolio Order
 
