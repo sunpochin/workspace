@@ -17,6 +17,10 @@ Repo-specific handoff files:
 - `docs/repos/music-release-agent-current-state.md`
 - `docs/repos/social-post-service-current-state.md`
 
+## Supreme Rule / 最高法則
+
+- **React 狀態反模式**：千萬不要將「不需要在畫面上直接呈現」的非 UI 狀態（例如：背景圖片檔案、Canvas 快取、不影響渲染的 token 等）存放在 React 的 `useState` 中。這樣做會在非同步更新時觸發全局的 Re-render，意外打破子元件的動畫鎖定（如 `shouldAnimateLyrics`），造成嚴重的視覺重複閃爍與效能消耗。非 UI 狀態請一律使用 `useRef`。
+
 ## Current Workspace Truth
 
 The workspace root is `/Users/pac/codes/interview`.
