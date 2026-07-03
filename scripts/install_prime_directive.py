@@ -1,51 +1,30 @@
 import os
 import sys
+import shutil
 
-# Define the SKILL.md content
-SKILL_CONTENT = """---
-name: prime-directive
-description: Enforce the Prime Directive (最高原則), requiring ELI5 (小朋友解說) summaries, why-not-what code comments, technical updates, and immediate push-to-branch workflows.
----
+# Resolve workspace directories
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+WORKSPACE_DIR = os.path.dirname(SCRIPT_DIR)
+INTERVIEW_DIR = os.path.dirname(WORKSPACE_DIR)
 
-# Prime Directive & ELI5 Explanations (最高原則與小朋友解說)
+# Resolve template paths
+SKILL_TEMPLATE = os.path.join(WORKSPACE_DIR, "templates", "skills", "prime-directive", "SKILL.md")
+RULES_TEMPLATE = os.path.join(WORKSPACE_DIR, "templates", "rules", "AGENTS.md")
 
-Whenever you (the AI agent) perform any code modifications, refactorings, or updates, you MUST strictly adhere to the Prime Directive.
+# Load template contents
+try:
+    with open(SKILL_TEMPLATE, "r", encoding="utf-8") as f:
+        SKILL_CONTENT = f.read()
+except FileNotFoundError:
+    print(f"Error: Skill template not found at {SKILL_TEMPLATE}")
+    sys.exit(1)
 
-## The Prime Directive (最高原則)
-
-1. **嬰兒級/小朋友解說 (ELI5 / Explain Like I'm 5)**:
-   - Provide a simplified, non-technical explanation of the changes in the chat response. It should be understandable by a non-developer (e.g., a family member or caregiver).
-   - In traditional Chinese: 「小朋友解說」。
-
-2. **程式碼註解 (Code Comments - Why, Not What)**:
-   - Comment the code to explain the reasoning, context, and decisions. Explain "why", not just "what".
-   - Highlight any potential traps, non-intuitive solutions, or execution order requirements.
-   - Traditional Chinese comments are preferred (concise and without prefix '繁體中文註解：').
-
-3. **技術文件 (TECHNICAL.md)**:
-   - Update `TECHNICAL.md` for any architecture-level or feature-level changes to detail decisions and rejected alternatives.
-
-4. **Commit & Push (Git Workflow)**:
-   - Always work on a new branch (do not commit directly to `main` unless it's trivial and allowed).
-   - Commit and push immediately after completing each task.
-   - Commit message format:
-     ```text
-     type: Subject Line
-
-     Detailed explanation of why this change was made.
-     ```
-"""
-
-# Define the AGENTS.md rules content to append/write
-RULES_CONTENT = """# Prime Directive (最高原則)
-
-每次修改，不論大小，都必須做以下四件事：
-
-1. **小朋友解說** — 在回應裡用最簡單的語言說明這個改動做了什麼，讓完全不懂技術的人也看得懂。
-2. **程式碼註解** — 在修改的程式碼裡加上註解，說明「為什麼這樣做」（why, not what）。特別標記：有坑的地方、非直覺的決策、重要的執行順序。
-3. **技術文件** — 涉及架構或新功能時更新 `TECHNICAL.md`，說明設計決策與排除的替代方案。
-4. **Commit & Push** — 所有修正都必須開新的 branch。每做好一件事立刻 commit 且 push，不累積。Message 格式：`type: 標題\\n\\n詳細 why`。
-"""
+try:
+    with open(RULES_TEMPLATE, "r", encoding="utf-8") as f:
+        RULES_CONTENT = f.read()
+except FileNotFoundError:
+    print(f"Error: Rules template not found at {RULES_TEMPLATE}")
+    sys.exit(1)
 
 def install_globally():
     print("Installing global skill...")
@@ -79,13 +58,8 @@ def find_git_repos(base_dir):
     return repos
 
 def install_in_repos():
-    # Dynamically find the interview directory relative to this script
-    # This script is at /Users/pac/codes/interview/workspace/scripts/install_prime_directive.py
-    script_dir = os.path.dirname(os.path.abspath(__file__))
-    interview_dir = os.path.dirname(os.path.dirname(script_dir))
-    
-    print(f"Searching for Git repositories in: {interview_dir}")
-    repos = find_git_repos(interview_dir)
+    print(f"Searching for Git repositories in: {INTERVIEW_DIR}")
+    repos = find_git_repos(INTERVIEW_DIR)
     print(f"Found {len(repos)} repositories.")
     
     for repo in repos:
